@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>BraTS Tumor Segmenter</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 920px;
+      margin: 40px auto;
+      padding: 0 20px;
+      color: #1f2937;
+      background: #f9fafb;
+    }
+    h1 { font-size: 28px; margin-bottom: 4px; }
+    .subtitle { color: #6b7280; margin-bottom: 28px; }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .upload-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .field label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 13px;
+      color: #374151;
+    }
+    .field input[type=file] {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      background: #f9fafb;
+      font-size: 13px;
+    }
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      font-size: 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button:hover { background: #1d4ed8; }
+    button:disabled { background: #9ca3af; cursor: wait; }
+    .result {
+      text-align: center;
+    }
+    .result img {
+      max-width: 100%;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+    }
+    .elapsed {
+      color: #6b7280;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    .legend {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      font-size: 13px;
+      margin-top: 12px;
+      color: #374151;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+    .dot-r { background: rgba(255, 0, 0, 0.7); }
+    .dot-g { background: rgba(0, 255, 0, 0.7); }
+    .dot-b { background: rgba(0, 0, 255, 0.7); }
+  </style>
+</head>
+<body>
+  <h1>🧠 BraTS Tumor Segmenter</h1>
+  <p class="subtitle">
+    Upload the 4 MRI modalities (FLAIR, T1, T1ce, T2) for one patient.
+    The 3D U-Net predicts the tumor and shows axial slices with overlay.
+  </p>
+
+  <form class="card" action="/predict" method="post" enctype="multipart/form-data"
+        onsubmit="document.getElementById('predict-btn').disabled = true;
+                 document.getElementById('predict-btn').textContent = 'Predicting...';">
+    <div class="upload-grid">
+      <div class="field">
+        <label>FLAIR (.nii.gz)</label>
+        <input type="file" name="flair" accept=".nii,.nii.gz" required>
+      </div>
+      <div class="field">
+        <label>T1 (.nii.gz)</label>
+        <input type="file" name="t1" accept=".nii,.nii.gz" required>
+      </div>
+      <div class="field">
+        <label>T1ce (.nii.gz)</label>
+        <input type="file" name="t1ce" accept=".nii,.nii.gz" required>
+      </div>
+      <div class="field">
+        <label>T2 (.nii.gz)</label>
+        <input type="file" name="t2" accept=".nii,.nii.gz" required>
+      </div>
+    </div>
+    <button id="predict-btn" type="submit">Predict</button>
+  </form>
+
+  {% if result_img %}
+  <div class="card result">
+    <h2 style="margin-top:0">Prediction</h2>
+    <img src="data:image/png;base64,{{ result_img }}" alt="prediction">
+    <div class="legend">
+      <span><span class="dot dot-r"></span> NCR / NET</span>
+      <span><span class="dot dot-g"></span> Edema</span>
+      <span><span class="dot dot-b"></span> Enhancing</span>
+    </div>
+    <div class="elapsed">Prediction time: {{ elapsed }}</div>
+  </div>
+  {% endif %}
+</body>
+</html>
