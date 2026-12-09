@@ -26,7 +26,7 @@ on axial slices in seconds.
 ## 🏗️ Project structure
 
 ```
-gliosсan/
+GlioScan/
 ├── src/                              # Core PyTorch pipeline
 │   ├── config.py                     # paths, hyperparameters, seeds
 │   ├── dataset.py                    # 2D slice dataset + DataLoader
@@ -68,8 +68,8 @@ gliosсan/
 ### 1. Install
 
 ```bash
-git clone https://github.com/<your-username>/gliosсan.git
-cd gliosсan
+git clone https://github.com/MahranAmor/GlioScan.git
+cd GlioScan
 pip install -r requirements.txt
 ```
 
