@@ -1,0 +1,58 @@
+# --- Datasets (massive, downloaded separately) ---
+data/
+*.nii
+*.nii.gz
+*.tar
+*.tar.gz
+
+# --- Inference / training artifacts ---
+outputs/predictions/
+outputs/figures/
+outputs/*.log
+outputs/.cache/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# --- Virtualenv ---
+venv/
+env/
+.venv/
+.env
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# --- Local tests / scratch ---
+scratch/
+tmp/
+*.tmp
